@@ -1,0 +1,21 @@
+# Compiled build output
+target/
+*.class
+
+# Local database credentials (copy db.properties.example -> db.properties)
+src/main/resources/db.properties
+
+# macOS / OS metadata
+.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Logs
+*.log

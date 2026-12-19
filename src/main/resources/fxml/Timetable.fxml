@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.classroomreservation.controller.TimetableController"
+      spacing="14">
+
+    <!-- Filter Toolbar -->
+    <VBox styleClass="card" spacing="12">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Classroom:" styleClass="field-label"/>
+            <ComboBox fx:id="classroomCombo" prefWidth="120" onAction="#handleLoadTimetable"/>
+
+            <Label text="Date:" styleClass="field-label" style="-fx-padding: 0 0 0 8;"/>
+            <DatePicker fx:id="datePicker" prefWidth="145" onAction="#handleLoadTimetable"/>
+
+            <Button text="◀ Prev" styleClass="btn-neutral" onAction="#handlePrevWeek"/>
+            <Button text="Today" styleClass="btn-secondary" onAction="#handleToday"/>
+            <Button text="Next ▶" styleClass="btn-neutral" onAction="#handleNextWeek"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <CheckBox fx:id="showCancelledCheck" text="Show cancelled" selected="true"
+                      onAction="#handleLoadTimetable"/>
+            <Button text="Refresh" styleClass="btn-secondary" onAction="#handleLoadTimetable"/>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label fx:id="weekRangeLabel" text=""
+                   style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #0F2A56;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <!-- Legend -->
+            <HBox spacing="8" alignment="CENTER">
+                <Label text="Scheduled Class" style="-fx-background-color: #DBEAFE; -fx-border-color: #93C5FD; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 4 8 4 8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #1E3A8A;"/>
+                <Label text="Reserved" style="-fx-background-color: #FFF7ED; -fx-border-color: #FB923C; -fx-border-width: 1.5; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 4 8 4 8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #9A3412;"/>
+                <Label text="Available Slot" style="-fx-background-color: #F0FDF4; -fx-border-color: #86EFAC; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 4 8 4 8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #15803D;"/>
+                <Label text="Cancelled" style="-fx-background-color: #FEF2F2; -fx-border-color: #FCA5A5; -fx-border-style: dashed; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 4 8 4 8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #B91C1C;"/>
+            </HBox>
+        </HBox>
+    </VBox>
+
+    <!-- Summary Bar -->
+    <HBox spacing="16" alignment="CENTER_LEFT">
+        <Label fx:id="summaryLabel" text="" style="-fx-font-size: 12.5px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Tip: Select any date above to view reservations for that day and week."
+               style="-fx-font-size: 11.5px; -fx-text-fill: #64748B;"/>
+    </HBox>
+
+    <!-- Scrollable Weekly Grid -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="card">
+        <GridPane fx:id="timetableGrid" hgap="8" vgap="8" style="-fx-padding: 6;"/>
+    </ScrollPane>
+</VBox>

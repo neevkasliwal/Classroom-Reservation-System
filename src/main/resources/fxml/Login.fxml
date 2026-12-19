@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.classroomreservation.controller.LoginController"
+      prefWidth="960" prefHeight="620">
+
+    <!-- Left Brand Panel -->
+    <VBox styleClass="login-brand-panel" prefWidth="430" spacing="20" alignment="CENTER_LEFT">
+        <Label text="BMSCE • CSE Department" style="-fx-text-fill: #93C5FD; -fx-font-weight: bold; -fx-font-size: 13px;"/>
+        <Label text="Classroom&#10;Reservation System" styleClass="login-brand-title" wrapText="true"/>
+        <Label text="Manage weekly schedules, verify live room availability, add or cancel classes, and book classrooms without conflicts."
+               styleClass="login-brand-subtitle" wrapText="true"/>
+
+        <Region prefHeight="10"/>
+
+        <VBox spacing="10">
+            <Label text="✓  5 Classrooms: C-206, C-207, C-208, C-209, C-210" styleClass="login-feature-text"/>
+            <Label text="✓  Real recurring weekly timetable data from MySQL" styleClass="login-feature-text"/>
+            <Label text="✓  Automatic interval-overlap conflict detection" styleClass="login-feature-text"/>
+            <Label text="✓  Role-based access for Teachers &amp; CRs" styleClass="login-feature-text"/>
+            <Label text="✓  Salted PBKDF2 password hashing via JDBC" styleClass="login-feature-text"/>
+        </VBox>
+    </VBox>
+
+    <!-- Right Login Form -->
+    <VBox styleClass="login-form-panel" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="16">
+        <VBox spacing="4">
+            <Label text="Sign In" styleClass="login-title"/>
+            <Label text="Enter your Teacher or Class Representative credentials to continue."
+                   styleClass="login-subtitle" wrapText="true"/>
+        </VBox>
+
+        <Region prefHeight="4"/>
+
+        <VBox spacing="6">
+            <Label text="Username" styleClass="field-label"/>
+            <TextField fx:id="usernameField" promptText="e.g. teacher1 or cr1" prefHeight="40"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Password" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" promptText="Enter your password" prefHeight="40"
+                           onAction="#handleLogin"/>
+        </VBox>
+
+        <Label fx:id="errorLabel" styleClass="banner-error" wrapText="true" visible="false" managed="false"
+               maxWidth="Infinity"/>
+
+        <Button fx:id="loginButton" text="Login" styleClass="btn-primary"
+                maxWidth="Infinity" prefHeight="42" onAction="#handleLogin"/>
+
+        <Region prefHeight="6"/>
+
+        <VBox styleClass="login-hint-box" spacing="4">
+            <Label text="Demo Accounts (stored hashed in MySQL):"
+                   style="-fx-font-weight: bold; -fx-text-fill: #334155; -fx-font-size: 12px;"/>
+            <Label text="Teacher  →  teacher1  /  Teacher@123"
+                   style="-fx-text-fill: #475569; -fx-font-size: 12px;"/>
+            <Label text="CR          →  cr1  /  CR@123"
+                   style="-fx-text-fill: #475569; -fx-font-size: 12px;"/>
+        </VBox>
+
+        <HBox>
+            <padding><Insets top="4"/></padding>
+            <Label fx:id="dbStatusLabel" style="-fx-font-size: 11.5px; -fx-text-fill: #64748B;"/>
+        </HBox>
+    </VBox>
+</HBox>

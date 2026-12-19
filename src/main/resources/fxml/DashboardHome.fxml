@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.classroomreservation.controller.DashboardHomeController"
+            fitToWidth="true">
+
+    <VBox spacing="20">
+        <!-- 5 Summary Stat Cards -->
+        <HBox spacing="14">
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="4">
+                <Label text="TOTAL CLASSROOMS" styleClass="stat-label"/>
+                <Label fx:id="totalClassroomsLabel" text="5" styleClass="stat-value"/>
+                <Label text="C-206 to C-210" styleClass="page-subtitle"/>
+            </VBox>
+
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="4">
+                <Label text="AVAILABLE NOW" styleClass="stat-label"/>
+                <Label fx:id="availableClassroomsLabel" text="0" styleClass="stat-value-green"/>
+                <Label text="Free right now" styleClass="page-subtitle"/>
+            </VBox>
+
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="4">
+                <Label text="OCCUPIED NOW" styleClass="stat-label"/>
+                <Label fx:id="occupiedClassroomsLabel" text="0" styleClass="stat-value-red"/>
+                <Label text="Class or booking active" styleClass="page-subtitle"/>
+            </VBox>
+
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="4">
+                <Label text="ACTIVE RESERVATIONS" styleClass="stat-label"/>
+                <Label fx:id="activeReservationsLabel" text="0" styleClass="stat-value"/>
+                <Label text="Currently active" styleClass="page-subtitle"/>
+            </VBox>
+
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="4">
+                <Label text="UPCOMING RESERVATIONS" styleClass="stat-label"/>
+                <Label fx:id="upcomingReservationsLabel" text="0" styleClass="stat-value-orange"/>
+                <Label text="Today or future" styleClass="page-subtitle"/>
+            </VBox>
+        </HBox>
+
+        <!-- Classroom Live Status Section -->
+        <VBox styleClass="card" spacing="14">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="2">
+                    <Label text="Live Classroom Status" styleClass="section-heading"/>
+                    <Label fx:id="timestampLabel" text="" styleClass="page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox spacing="10" alignment="CENTER">
+                    <Label text="● Available" styleClass="badge-available"/>
+                    <Label text="● Occupied" styleClass="badge-occupied"/>
+                    <Label text="● Upcoming" styleClass="badge-upcoming"/>
+                </HBox>
+                <Button text="Refresh" styleClass="btn-secondary" onAction="#handleRefresh"/>
+            </HBox>
+
+            <FlowPane fx:id="classroomSummaryPane" hgap="14" vgap="14"/>
+        </VBox>
+
+        <!-- Quick Actions -->
+        <VBox styleClass="card" spacing="12">
+            <Label text="Quick Actions" styleClass="section-heading"/>
+            <HBox spacing="12">
+                <Button text="View Classrooms" styleClass="btn-primary" onAction="#goToClassrooms"/>
+                <Button text="View Weekly Timetable" styleClass="btn-secondary" onAction="#goToTimetable"/>
+                <Button text="Add a New Class" styleClass="btn-secondary" onAction="#goToAddClass"/>
+                <Button text="Make a Reservation" styleClass="btn-secondary" onAction="#goToMakeReservation"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>
